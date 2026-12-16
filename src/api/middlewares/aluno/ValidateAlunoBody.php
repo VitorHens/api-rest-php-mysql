@@ -31,7 +31,7 @@ class ValidateAlunoBody implements MiddlewareInterface
     public function process(Request $request, RequestHandler $handler): Response
     {
         // Lê o JSON bruto enviado no body
-        $body = $request->getBody()->getContents();
+        $body = (string) $request->getBody();
 
         // Converte JSON para objeto stdClass
         $objPHP = json_decode($body);
@@ -39,7 +39,7 @@ class ValidateAlunoBody implements MiddlewareInterface
         // -----------------------------------------------------------
         // Validação 1: verificar se o campo principal 'Aluno' existe
         // -----------------------------------------------------------
-        if (!isset($objPHP->Aluno)) {
+        if (!is_object($objPHP->Aluno ?? null)) {
             throw new ErrorResponse(
                 httpCode: 400,
                 message: "Erro na validação de dados",
@@ -53,9 +53,9 @@ class ValidateAlunoBody implements MiddlewareInterface
         $Aluno = $objPHP->Aluno;
 
         // -----------------------------------------------------------
-        // Validação 2: verificar se 'nomeAluno' existe e não está vazio
+        // Validação 2: verificar se 'alu_nome' existe e não está vazio
         // -----------------------------------------------------------
-        if (!isset($Aluno->nomeAluno) || trim((string) $Aluno->alu_nome) === "") {
+        if (!is_string($Aluno->alu_nome ?? null) || trim((string) $Aluno->alu_nome) === "") {
             throw new ErrorResponse(
                 httpCode: 400,
                 message: "Erro na validação de dados",

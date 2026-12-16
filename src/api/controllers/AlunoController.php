@@ -58,7 +58,7 @@ class AlunoController
     {
         error_log("🔵 AlunoController::createController()");
 
-        $body = $request->getBody()->getContents();
+        $body = (string) $request->getBody();
         $objPHP = json_decode($body);
 
         $novoAluno = $this->AlunoService->createService($objPHP);
@@ -172,10 +172,10 @@ class AlunoController
 
         $idAluno = (int) $args['alu_id'];
 
-        $body = $request->getBody()->getContents();
+        $body = (string) $request->getBody();
         $objPHP = json_decode($body);
 
-        $nomeAluno = $objPHP->Aluno->nomeAluno;
+        $nomeAluno = $objPHP->Aluno->alu_nome;
 
         $this->AlunoService->updateService($idAluno, $nomeAluno);
 
