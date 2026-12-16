@@ -42,12 +42,12 @@ class ValidateAlunoId implements MiddlewareInterface
         // -----------------------------------------------------------
         // Validação 2: verificar se o parâmetro obrigatório 'alu_id' existe e não está vazio
         // -----------------------------------------------------------
-        if (!isset($routeArgs['alu_id']) || $routeArgs['alu_id'] === "") {
+        if (filter_var($routeArgs['alu_id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) === false) {
             throw new ErrorResponse(
                 httpCode: 400,
                 message: "Erro na validação de dados",
                 error: [
-                    "message" => "O parâmetro 'alu_id' é obrigatório!"  // Mensagem detalhada
+                    "message" => "O parâmetro 'alu_id' deve ser um inteiro positivo."  // Mensagem detalhada
                 ]
             );
         }
